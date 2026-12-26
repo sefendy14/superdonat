@@ -401,7 +401,7 @@ function tampilHistory(){
   Object.keys(bs).forEach(tgl=>{if(!perHari[tgl])perHari[tgl]=[]});
   if(!Object.keys(perHari).length){document.getElementById('history').innerHTML='Belum ada transaksi';return;}
   let html='';
-  Object.keys(perHari).reverse().forEach(tgl=>{
+ Object.keys(perHari).filter(tgl=>tgl==hariIni()).forEach(tgl=>{
     let totalHari=perHari[tgl].reduce((s,x)=>s+(+x.h.total||0),0);
     html+='<details class="rekap"'+(tgl==hariIni()?' open':'')+'><summary><b>'+tgl+'</b> &nbsp; Total <b>'+rp(totalHari)+'</b> &nbsp; Bs: '+(bs[tgl]||0)+' &nbsp; ▼</summary><div class="isi">';
     if(perHari[tgl].length){
