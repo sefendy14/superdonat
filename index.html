@@ -176,7 +176,7 @@ summary{cursor:pointer;font-weight:bold;background:#fce7f3;padding:12px;border-r
 
 <div class="wrap sembunyi" id="halamanLaporan">
   <div class="box">
-    <h3>📋 Laporan Akhir</h3>
+    <h3 id="judulLaporan">📋 Laporan Sementara</h3>
     <div id="isiLaporan"></div>
     <div class="glazeRow">
       <span class="label">Sudah di'Glaze</span>
@@ -527,8 +527,11 @@ function ubahGlaze(id,delta){
 }
 function tampilLaporan(){
   let r=hitungHariIni();
+  let transaksiBaru=r.transaksi;
   let g=gabungRekap(r);
   let totalDonat=g.awal+r.masuk;
+  let sudahTutup=g.rekap&&transaksiBaru==0;
+  document.getElementById('judulLaporan').innerText=sudahTutup?'📋 Laporan Akhir':'📋 Laporan Sementara';
   document.getElementById('isiLaporan').innerHTML=
     '<div class="row"><span>Tanggal</span><b>'+hariIni()+'</b></div>'+
     '<div class="row"><span style="font-size:20px"><b>Hasil penjualan</b></span><b class="penjualanBesar">'+rp(r.penjualan)+'</b></div>'+
@@ -536,7 +539,7 @@ function tampilLaporan(){
     '<div class="row"><span>📱 QRIS</span><b>'+rp(r.perMetode.QRIS)+'</b></div>'+
     '<div class="row"><span>🏦 Transfer</span><b>'+rp(r.perMetode.Transfer)+'</b></div>'+
     '<div class="row totalHari"><span><b>Donat total</b><br><small>'+g.awal+' + '+r.masuk+'</small></span><b>'+totalDonat+' pcs</b></div>'+
-    '<div class="row"><span>Sisa donat</span><b>'+stok+' pcs</b></div>';
+    '<div class="row totalHari"><span><b>Sisa donat</b></span><b>'+stok+' pcs</b></div>';
   let lap=ambilLaporan()[hariIni()]||{};
   document.getElementById('glazeSudah').value=lap.glazeSudah||'';
   document.getElementById('glazeBelum').value=lap.glazeBelum||'';
