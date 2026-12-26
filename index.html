@@ -34,6 +34,9 @@ button{width:100%;padding:16px;font-size:18px;border:none;border-radius:12px;col
 .penjualanBesar{font-size:30px;color:#e91e7f}
 .totalHari{background:#fce7f3;border-radius:12px;padding:12px}
 .totalHari b{color:#e91e7f;font-size:20px}
+.glazeRow{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.glazeRow .label{font-size:17px;font-weight:bold}
+.glazeInput{width:72px;margin:0;padding:10px 4px;text-align:center;font-size:22px;font-weight:bold}
 .stok{font-size:34px;font-weight:bold;text-align:center;color:#e91e7f;margin:10px 0}
 .balance{font-size:24px;font-weight:bold;text-align:center;padding:15px;border-radius:12px;margin:12px 0}
 .ok{background:#dcfce7;color:#166534}.nggak{background:#fee2e2;color:#991b1b}
@@ -175,11 +178,22 @@ summary{cursor:pointer;font-weight:bold;background:#fce7f3;padding:12px;border-r
   <div class="box">
     <h3>📋 Laporan Akhir</h3>
     <div id="isiLaporan"></div>
-    <hr>
-    <p><b>Donat sudah di'Glaze berapa?</b></p>
-    <input type="number" id="glazeSudah" placeholder="Misal 0" oninput="simpanLaporan()">
-    <p><b>Donat belum di'Glaze berapa?</b></p>
-    <input type="number" id="glazeBelum" placeholder="Misal 60" oninput="simpanLaporan()">
+    <div class="glazeRow">
+      <span class="label">Sudah di'Glaze</span>
+      <div class="plusminus">
+        <button onclick="ubahGlaze('glazeSudah',-1)">-</button>
+        <input type="number" class="glazeInput" id="glazeSudah" placeholder="0" oninput="simpanLaporan()">
+        <button onclick="ubahGlaze('glazeSudah',1)">+</button>
+      </div>
+    </div>
+    <div class="glazeRow">
+      <span class="label">Belum di'Glaze</span>
+      <div class="plusminus">
+        <button onclick="ubahGlaze('glazeBelum',-1)">-</button>
+        <input type="number" class="glazeInput" id="glazeBelum" placeholder="0" oninput="simpanLaporan()">
+        <button onclick="ubahGlaze('glazeBelum',1)">+</button>
+      </div>
+    </div>
     <p><b>Stok kosong:</b></p>
     <textarea id="stokKosong" placeholder="Tulis stok yang kosong di sini, misal coklat, keju..." oninput="simpanLaporan()"></textarea>
     <p style="font-size:14px;color:#78716c">Glaze sama stok kosong kesimpen sendiri per tanggal, nggak usah pencet tombol simpan.</p>
@@ -506,34 +520,23 @@ function simpanLaporan(){
   };
   localStorage.setItem('laporanDonat',JSON.stringify(semua));
 }
+function ubahGlaze(id,delta){
+  let input=document.getElementById(id);
+  input.value=Math.max(0,(+input.value||0)+delta);
+  simpanLaporan();
+}
 function tampilLaporan(){
   let r=hitungHariIni();
   let g=gabungRekap(r);
   let totalDonat=g.awal+r.masuk;
-  let seharusnya=totalDonat-r.terjual-r.bs;
-  let selisih=stok-seharusnya;
-  let totalBox=r.qty.a+r.qty.b;
   document.getElementById('isiLaporan').innerHTML=
     '<div class="row"><span>Tanggal</span><b>'+hariIni()+'</b></div>'+
     '<div class="row"><span style="font-size:20px"><b>Hasil penjualan</b></span><b class="penjualanBesar">'+rp(r.penjualan)+'</b></div>'+
     '<div class="row"><span>💵 Tunai</span><b>'+rp(r.perMetode.Tunai)+'</b></div>'+
     '<div class="row"><span>📱 QRIS</span><b>'+rp(r.perMetode.QRIS)+'</b></div>'+
     '<div class="row"><span>🏦 Transfer</span><b>'+rp(r.perMetode.Transfer)+'</b></div>'+
-    '<div class="row"><span>Kejual</span><b>'+totalBox+' box</b></div>'+
-    '<div class="row"><span>Donat isi 6</span><b>'+r.qty.a+' box</b></div>'+
-    '<div class="row"><span>Donat isi 3</span><b>'+r.qty.b+' box</b></div>'+
-    '<div class="row"><span>Donat satuan</span><b>'+r.qty.c+' pcs</b></div>'+
-    '<div class="row"><span>Permen 🍭</span><b>'+r.qty.d+' pcs</b></div>'+
-    '<div class="row"><span>Total donat terjual</span><b>'+r.terjual+' pcs</b></div>'+
-    '<div class="row"><span>Bs</span><b>'+r.bs+' pcs</b></div><hr>'+
-    '<div class="row"><span>Sisa donat kemarin</span><b>'+g.awal+' pcs</b></div>'+
-    '<div class="row"><span>Donat datang hari ini</span><b>'+r.masuk+' pcs</b></div>'+
     '<div class="row totalHari"><span><b>Donat total</b><br><small>'+g.awal+' + '+r.masuk+'</small></span><b>'+totalDonat+' pcs</b></div>'+
-    '<div class="row"><span>Sisa donat hari ini</span><b>'+stok+' pcs</b></div>'+
-    '<div class="row"><span>Sisa seharusnya</span><b>'+seharusnya+' pcs</b></div>'+
-    (selisih==0
-      ?'<div class="balance ok">✅ Balance</div>'
-      :'<div class="balance nggak">❌ Selisih '+selisih+' pcs</div>');
+    '<div class="row"><span>Sisa donat</span><b>'+stok+' pcs</b></div>';
   let lap=ambilLaporan()[hariIni()]||{};
   document.getElementById('glazeSudah').value=lap.glazeSudah||'';
   document.getElementById('glazeBelum').value=lap.glazeBelum||'';
