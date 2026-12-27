@@ -240,9 +240,10 @@ let menuDef=[
   {k:'f',label:'Donat Mini Isi 12 (1 Box)',ikon:'🍩',jumlahIkon:12,ukuranIkon:11},
   {k:'g',label:'Roti Manis',ikon:'🍞',jumlahIkon:1,ukuranIkon:34}
 ];
-let pantun=[
-  'Pagi-pagi makan donat coklat, jualan hari ini pasti laris manis!',
-  'Jalan-jalan ke Kebon Kopi, pulangnya bawa donat glaze. Semangat jualan hari ini, rezeki datang tanpa jeda!',
+const fotoMenu={a:'64d970f4-0f8c-6a35-07ea-2d3a53f0c9ad.jpeg',b:'449aa072-0b0b-2cc1-6f2b-24d5d7fe2c35.jpeg',c:'52fe466d-83b6-a1eb-cb7b-46bb9e8e2b6a.jpeg',d:'9d77bf92-45cd-6b9b-8a5f-8c9d1b61d1a5.jpeg',e:'2ecdd461-70d1-0a4d-dbbf-5a4ab5b4c8c4.jpeg',f:'1f940664-30f3-1b0f-df0f-03bc6a48b7b9.jpeg',g:'3e79a6f3-3c54-16e5-1e53-ff0f07c5fb2e.jpeg'};
+menuDef.forEach(m=>{m.jumlahIkon=1;m.ikon='<img src="'+fotoMenu[m.k]+'" style="width:76px;height:76px;object-fit:cover;border-radius:16px;display:block;margin:auto">';});
+document.querySelector('.logoDonat').innerHTML='<img src="123d8757-33a6-cc01-8998-0655a4c5e968.jpeg" style="width:72px;height:72px;object-fit:cover;border-radius:50%">';let let pantun=[  'Pagi-pagi makan donat coklat, jualan hari ini pasti laris manis!',
+  let pantun=['Jalan-jalan ke Kebon Kopi, pulangnya bawa donat glaze. Semangat jualan hari ini, rezeki datang tanpa jeda!',
   'Donat bolong tengahnya kosong, hati jangan ikut kosong. Senyum dulu, pembeli datang berbondong-bondong!',
   'Beli bomboloni isi coklat, makannya sambil senyum-senyum. Hari ini jualan harus semangat, dompet tebal bikin kagum!',
   'Rezeki itu kayak donat, muter-muter akhirnya sampai juga. Yang penting usaha dan sabar.',
