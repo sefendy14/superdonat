@@ -819,13 +819,17 @@ function tampilStokBaru(){
      <button onclick="tambahBsBaru()" style="background:#e91e63;border:0;border-radius:20px;padding:8px 14px;font-weight:700;width:auto;flex:none">+ Bs</button></div></div>
      <div style="text-align:center;margin-top:26px"><span onclick="resetStokBaru()" style="color:#ccc;font-size:12px">reset stok</span></div>
      <div style="display:none"><span id="stokAwal"></span><span id="stokPermenAwal"></span><span id="totalBs"></span>
-     <input id="stokMasuk"><input id="stokPermenMasuk"><input id="bsInput"></div>`;
-}
+     <input id="stokMasuk"><input id="stokPermenMasuk"><input id="bsInput"></function tambahStokMenu(kunci){
+   }  
 function tambahStokMenu(kunci){
   let n=prompt('Tambah stok berapa pcs?');
   if(n===null)return;
   n=parseInt(n); if(isNaN(n)||n<=0)return;
-  if(kunci=='donat')stok+=n;
+  if(kunci=='donat'){
+    stok+=n;
+    let m=ambilMasuk(); m[hariIni()]=(m[hariIni()]||0)+n;
+    localStorage.setItem('masukDonat',JSON.stringify(m));
+  }
   if(kunci=='bombo')stokBombo+=n;
   if(kunci=='mini')stokMini+=n;
   if(kunci=='roti')stokRoti+=n;
