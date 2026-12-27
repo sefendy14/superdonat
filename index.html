@@ -861,3 +861,17 @@ var m=[['donat','🍩 Donat'],['bomboloni','🍮 Bomboloni'],['mini','🧁 Mini'
 h.innerHTML='<h2>Stok</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+m.map(function(x){return '<div style="background:#fff;border-radius:16px;padding:20px;text-align:center;font-size:20px">'+x[1]+'<br><button style="margin-top:12px;width:56px;height:56px;border-radius:50%;border:none;background:#ff7aa2;color:#fff;font-size:28px" onclick="var n=prompt(\'Tambah berapa?\');if(n)tambahStok(\''+x[0]+'\',parseInt(n))">+</button></div>'}).join('')+'</div>';
 },600);
 </script>
+<script>
+setTimeout(function(){
+var h=document.getElementById('halamanStok');if(!h)return;
+function ambil(n){try{return eval(n)||0}catch(e){return 0}}
+h.innerHTML='<h2>Stok Hari Ini</h2>'
++barisStok('donat','Donat',ambil('stok'))
++barisStok('bomboloni','Bomboloni',ambil('stokBomboloni'))
++barisStok('mini','Donat Mini',ambil('stokMini'))
++barisStok('roti','Roti Manis',ambil('stokRoti'))
++barisStok('permen','Permen',ambil('stokPermen'))
++'<div style="background:#fff;border-radius:16px;padding:18px;margin-top:12px;display:flex;justify-content:space-between;align-items:center"><b>Bs Hari Ini</b><span><b>'+(ambilBs()[hariIni()]||0)+'</b> <button style="background:#ff4d8d;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:bold" onclick="tambahBs()">+ Bs</button></span></div>'
++'<p style="text-align:center;color:#bbb" onclick="resetSemuaStok()">reset stok</p>';
+},800);
+</script>
