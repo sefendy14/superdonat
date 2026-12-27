@@ -784,7 +784,8 @@ function simpanStokBaru(){
 }
 function gambarMenu2(id){let m=menuDef.find(x=>x.k==id);return m?(fotoMenu[m.k]||''):'';}
     document.head.insertAdjacentHTML('beforeend','<style>#totalBs{display:block!important;font-size:18px;font-weight:800;margin:6px 0}.box input,.box button{width:100%!important;box-sizing:border-box;margin:5px 0;padding:12px}</style>');
-function barisStok(nama,gambar,jumlah,kunci){
+document.head.insertAdjacentHTML('beforeend','<style>.box{display:block!important}#totalBs{display:block!important;font-size:18px;font-weight:800;margin:6px 0}.box input,.box button{width:100%!important;box-sizing:border-box;margin:5px 0;padding:12px}</style>');
+    No function barisStok(nama,gambar,jumlah,kunci){
   return `<div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
   <img src="${gambar}" style="width:54px;height:54px;object-fit:cover;border-radius:12px">
   <div style="flex:1"><div style="font-weight:700">${nama}</div>
