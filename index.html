@@ -844,4 +844,6 @@ setInterval(()=>{let g=document.getElementById('gridLain');let rows=[...document
 <script>
 setInterval(()=>{let g=document.getElementById('gridLain');let lap=[...document.querySelectorAll('*')].some(e=>e.textContent.trim()==='Laporan Hari Ini'&&e.offsetParent);if(g)g.style.display=lap?'grid':'none';if(!lap)document.querySelectorAll('.glazeRow').forEach(x=>{x.style.padding='';x.style.margin='';x.style.fontSize='';});},800);
 </script></body>
-</html>
+<script>
+setInterval(()=>{document.querySelectorAll('.glazeRow').forEach(x=>{x.style.padding='6px 10px';x.style.margin='4px 0';x.style.fontSize='15px';});},900);
+</script></html>
