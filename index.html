@@ -771,5 +771,72 @@ function tampilHistory(){
 }
 tampilPantun();tampilMenu();tampilStok();tampilStokPermen();tampilBs();tampil();tampilHistory();
 </script>
+  <script>
+let stokBombo=+localStorage.getItem('stokBombo')||0;
+let stokMini=+localStorage.getItem('stokMini')||0;
+let stokRoti=+localStorage.getItem('stokRoti')||0;
+function simpanStokBaru(){
+  localStorage.setItem('stok',stok);
+  localStorage.setItem('stokPermen',stokPermen);
+  localStorage.setItem('stokBombo',stokBombo);
+  localStorage.setItem('stokMini',stokMini);
+  localStorage.setItem('stokRoti',stokRoti);
+}
+function gambarMenu(id){let m=menuDef.find(x=>x.id==id);return m?m.gambar:''}
+function barisStok(nama,gambar,jumlah,kunci){
+  return `<div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+  <img src="${gambar}" style="width:54px;height:54px;object-fit:cover;border-radius:12px">
+  <div style="flex:1"><div style="font-weight:700">${nama}</div>
+  <div style="color:#888;font-size:13px">Sisa stok</div></div>
+  <div style="font-size:22px;font-weight:800">${jumlah} <span style="font-size:12px;color:#888">pcs</span></div>
+  <button onclick="tambahStokMenu('${kunci}')" style="background:#ff5c8a;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700">+ Tambah</button>
+  </div>`;
+}
+function tampilStokBaru(){
+  let el=document.getElementById('stok');
+  if(!el)return;
+  el.innerHTML=`<h2 style="margin:4px 0 14px">Stok Hari Ini</h2>`
+  +barisStok('Donat',gambarMenu('a'),stok,'donat')
+  +barisStok('Bomboloni',gambarMenu('e'),stokBombo,'bombo')
+  +barisStok('Donat Mini',gambarMenu('f'),stokMini,'mini')
+  +barisStok('Roti Manis',gambarMenu('g'),stokRoti,'roti')
+  +barisStok('Permen',gambarMenu('d'),stokPermen,'permen')
+  +`<div style="display:flex;align-items:center;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+     <div style="flex:1;font-weight:700">Bs Hari Ini</div>
+     <div style="font-size:20px;font-weight:800;margin-right:12px">${ambilBs()[hariIni()]||0}</div>
+     <button onclick="tambahBsBaru()" style="background:#eee;border:0;border-radius:20px;padding:8px 14px;font-weight:700">+ Bs</button></div>
+     <div style="text-align:center;margin-top:26px"><span onclick="resetStokBaru()" style="color:#ccc;font-size:12px">reset stok</span></div>
+     <div style="display:none"><span id="stokAwal"></span><span id="stokPermenAwal"></span><span id="totalBs"></span>
+     <input id="stokMasuk"><input id="stokPermenMasuk"><input id="bsInput"></div>`;
+}
+function tambahStokMenu(kunci){
+  let n=prompt('Tambah stok berapa pcs?');
+  if(n===null)return;
+  n=parseInt(n); if(isNaN(n)||n<=0)return;
+  if(kunci=='donat')stok+=n;
+  if(kunci=='bombo')stokBombo+=n;
+  if(kunci=='mini')stokMini+=n;
+  if(kunci=='roti')stokRoti+=n;
+  if(kunci=='permen')stokPermen+=n;
+  simpanStokBaru(); tampilStokBaru();
+}
+function tambahBsBaru(){
+  let n=prompt('Bs berapa pcs?');
+  if(n===null)return;
+  n=parseInt(n); if(isNaN(n)||n<=0)return;
+  let b=ambilBs();
+  b[hariIni()]=(b[hariIni()]||0)+n;
+  localStorage.setItem('bsDonat',JSON.stringify(b));
+  tampilStokBaru();
+}
+function resetStokBaru(){
+  if(!confirm('Reset semua stok jadi 0?'))return;
+  stok=0;stokPermen=0;stokBombo=0;stokMini=0;stokRoti=0;
+  simpanStokBaru(); tampilStokBaru();
+}
+let renderAsli=render;
+render=function(){renderAsli();tampilStokBaru();};
+tampilStokBaru();
+</script>
 </body>
 </html>
