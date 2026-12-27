@@ -834,7 +834,7 @@ function resetStokBaru(){
   stok=0;stokPermen=0;stokBombo=0;stokMini=0;stokRoti=0;
   simpanStokBaru(); tampilStokBaru();
 }
-let renderAsli=render;
+let renderAsli=typeof render=='function'?render:function(){};
 render=function(){renderAsli();tampilStokBaru();};
 tampilStokBaru();
 </script>
