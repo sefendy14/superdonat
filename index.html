@@ -813,7 +813,7 @@ function tampilStokBaru(){
   +barisStok('Donat Mini',gambarMenu2('f'),stokMini,'mini')
   +barisStok('Roti Manis',gambarMenu2('g'),stokRoti,'roti')
   +barisStok('Permen',gambarMenu2('d'),stokPermen,'permen')
-  +`<div style="display:flex;align-items:center;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+  +`<div style="display:flex;grid-column:1/-1;align-items:center;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
      <div style="flex:1;font-weight:700">Bs Hari Ini</div>
      <div style="font-size:20px;font-weight:800;margin-right:12px">${ambilBs()[hariIni()]||0}</div>
      <button onclick="tambahBsBaru()" style="background:#eee;border:0;border-radius:20px;padding:8px 14px;font-weight:700">+ Bs</button></div>
