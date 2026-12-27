@@ -835,7 +835,7 @@ function resetStokBaru(){
 }
 let renderAsli=render;
 render=function(){renderAsli();tampilStokBaru();};
-tampilStokBaru();
+try{tampilStokBaru()}catch(e){alert(e.message)}
 </script>
 </body>
 </html>
