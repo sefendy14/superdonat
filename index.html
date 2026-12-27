@@ -875,3 +875,48 @@ h.innerHTML='<h2>Stok Hari Ini</h2>'
 +'<p style="text-align:center;color:#bbb" onclick="resetSemuaStok()">reset stok</p>';
 },800);
 </script>
+<script>
+setTimeout(function(){
+window.stokBombo=+localStorage.getItem('stokBombo')||0;
+window.stokMini=+localStorage.getItem('stokMini')||0;
+window.stokRoti=+localStorage.getItem('stokRoti')||0;
+window.renderStokFoto=function(){
+var h=document.getElementById('halamanStok');if(!h)return;
+function baris(nama,foto,jumlah,kunci){
+return '<div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)"><img src="'+foto+'" style="width:54px;height:54px;object-fit:cover;border-radius:12px"><div style="flex:1"><div style="font-weight:700">'+nama+'</div><div style="color:#888;font-size:13px">Sisa stok</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:800">'+jumlah+' <span style="font-size:12px;color:#888">pcs</span></div><button onclick="tambahStokFoto(\''+kunci+'\')" style="background:#ff5c8a;color:#fff;border:0;border-radius:20px;padding:6px 12px;font-weight:700;margin-top:6px;width:auto">+ Tambah</button></div></div>';
+}
+h.innerHTML='<h2 style="margin:4px 0 14px">Stok Hari Ini</h2>'
++baris('Donat',fotoMenu.a,stok,'donat')
++baris('Bomboloni',fotoMenu.e,stokBombo,'bombo')
++baris('Donat Mini',fotoMenu.f,stokMini,'mini')
++baris('Roti Manis',fotoMenu.g,stokRoti,'roti')
++baris('Permen',fotoMenu.d,stokPermen,'permen')
++'<div style="display:flex;align-items:center;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)"><div style="flex:1;font-weight:700">Bs Hari Ini</div><div style="font-size:20px;font-weight:800;margin-right:12px">'+(ambilBs()[hariIni()]||0)+'</div><button onclick="tambahBsFoto()" style="background:#e91e63;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;width:auto">+ Bs</button></div>'
++'<div style="text-align:center;margin-top:26px"><span onclick="resetStokFoto()" style="color:#ccc;font-size:12px">reset stok</span></div>';
+};
+window.tambahStokFoto=function(kunci){
+var n=parseInt(prompt('Tambah stok berapa pcs?'));if(!n||n<=0)return;
+if(kunci=='donat'){stok+=n;var m=ambilMasuk();m[hariIni()]=(m[hariIni()]||0)+n;localStorage.setItem('masukDonat',JSON.stringify(m));tampilStok();}
+if(kunci=='bombo'){stokBombo+=n;localStorage.setItem('stokBombo',stokBombo);}
+if(kunci=='mini'){stokMini+=n;localStorage.setItem('stokMini',stokMini);}
+if(kunci=='roti'){stokRoti+=n;localStorage.setItem('stokRoti',stokRoti);}
+if(kunci=='permen'){stokPermen+=n;var p=ambilMasukPermen();p[hariIni()]=(p[hariIni()]||0)+n;localStorage.setItem('masukPermen',JSON.stringify(p));tampilStokPermen();}
+renderStokFoto();
+};
+window.tambahBsFoto=function(){
+var n=parseInt(prompt('Bs berapa pcs?'));if(!n||n<=0)return;
+if(n>stok){alert('Bs lebih dari sisa stok donat '+stok);return;}
+stok-=n;tampilStok();
+var b=ambilBs();b[hariIni()]=(b[hariIni()]||0)+n;localStorage.setItem('bsDonat',JSON.stringify(b));
+renderStokFoto();
+};
+window.resetStokFoto=function(){
+if(!confirm('Reset semua stok jadi 0?'))return;
+stok=0;stokPermen=0;stokBombo=0;stokMini=0;stokRoti=0;
+tampilStok();tampilStokPermen();
+localStorage.setItem('stokBombo',0);localStorage.setItem('stokMini',0);localStorage.setItem('stokRoti',0);
+renderStokFoto();
+};
+renderStokFoto();
+},1200);
+</script>
