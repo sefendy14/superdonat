@@ -793,7 +793,7 @@ function barisStok(nama,gambar,jumlah,kunci){
   </div>`;
 }
 function tampilStokBaru(){
-  let el=document.getElementById('stok');
+  let el=document.getElementById('halamanStok');
   if(!el)return;
   el.innerHTML=`<h2 style="margin:4px 0 14px">Stok Hari Ini</h2>`
   +barisStok('Donat',gambarMenu('a'),stok,'donat')
