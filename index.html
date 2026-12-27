@@ -3,62 +3,772 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Super Donat</title>
+<title>SUPER DONAT</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;color:#5b2a3a}
-header{text-align:center;padding:24px 16px 8px}
-header img{width:150px;height:150px;object-fit:cover;border-radius:50%}
-h1{margin:10px 0 4px;color:#e91e63}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:16px;max-width:900px;margin:auto}
-.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 12px #0001;text-align:center;padding-bottom:14px}
-.card img{width:100%;height:170px;object-fit:cover}
-.card h3{margin:10px 6px 4px;font-size:16px}
-.price{color:#e91e63;font-weight:bold;margin:4px}
-button{background:#e91e63;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:bold;cursor:pointer}
-#cart{position:sticky;bottom:0;background:#fff;padding:14px;text-align:center;box-shadow:0 -3px 12px #0002}
-#wa{background:#25d366;font-size:16px;padding:12px 24px}
+body{font-family:sans-serif;margin:0;background:#fff5f8;color:#3b0a1e;padding-bottom:155px}
+header{background:linear-gradient(135deg,#ec4899,#e91e7f);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logoDonat{width:54px;height:54px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
+.judulApp{flex:1;font-size:29px;font-weight:900;letter-spacing:.5px;line-height:1.05}
+.judulApp .super{color:#2dd4bf;text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.judulApp .donat{color:#f43f2e;text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.tagline{font-size:13px;color:white;font-style:italic;font-weight:normal}
+.lonceng{font-size:24px}
+.wrap{padding:15px}
+.menu,.box{background:white;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 10px #e91e7f18}
+.box{padding:18px;margin-bottom:12px}
+.menu{display:flex;justify-content:space-between;align-items:center}
+.menuKiri{display:flex;align-items:center;gap:12px}
+.ikonMenu{width:58px;height:58px;border-radius:50%;background:#fce7f3;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;flex-shrink:0;padding:5px;box-sizing:border-box;line-height:1}
+.ikonMenu span{line-height:1}
+.menu .nama{font-size:16px;color:#14b8a6;font-weight:bold}
+.menu .harga{color:#dc2626;font-weight:bold;font-size:16px}
+.plusminus{display:flex;align-items:center;gap:8px}
+.plusminus button{width:38px;height:38px;padding:0;margin:0;font-size:22px;border-radius:50%;background:white;color:#e91e7f;border:2px solid #f9a8d4}
+.plusminus .angka{min-width:24px;text-align:center;font-size:19px;font-weight:bold}
+input,textarea{width:100%;padding:14px;font-size:18px;border:1px solid #f9a8d4;border-radius:10px;box-sizing:border-box;margin-top:8px;font-family:sans-serif}
+textarea{min-height:110px}
+button{width:100%;padding:16px;font-size:18px;border:none;border-radius:12px;color:white;margin-top:10px;font-weight:bold}
+.hijau{background:#16a34a}.oranye{background:#e91e7f}.pink{background:#fce7f3;color:#831843}.merah{background:#ef4444}.abu{background:#57534e}.ungu{background:#7c3aed}
+.hapus{width:auto;padding:6px 14px;margin:4px 0;font-size:16px;background:#ef4444}
+.row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:17px}
+.penjualanBesar{font-size:30px;color:#e91e7f}
+.totalHari{background:#fce7f3;border-radius:12px;padding:12px}
+.totalHari b{color:#e91e7f;font-size:20px}
+.glazeRow{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.glazeRow .label{font-size:17px;font-weight:bold}
+.glazeInput{width:72px;margin:0;padding:10px 4px;text-align:center;font-size:22px;font-weight:bold}
+.stok{font-size:34px;font-weight:bold;text-align:center;color:#e91e7f;margin:10px 0}
+.balance{font-size:24px;font-weight:bold;text-align:center;padding:15px;border-radius:12px;margin:12px 0}
+.ok{background:#dcfce7;color:#166534}.nggak{background:#fee2e2;color:#991b1b}
+.peringatan{background:#fee2e2;color:#991b1b;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin-bottom:12px}
+.tanggalHistory{background:#fce7f3;color:#831843;border:1px solid #f9a8d4;text-align:left;font-size:16px}
+.sembunyi{display:none}
+details{margin-bottom:10px}
+summary{cursor:pointer;font-weight:bold;background:#fce7f3;padding:12px;border-radius:10px}
+.barisAtas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;background:#fce7f3;border-radius:14px;padding:10px 12px}
+.pantun{flex:1;font-size:13px;font-style:italic;color:#9d174d;line-height:1.35}
+.tombolAllMenu{width:auto;margin:0;padding:8px 14px;font-size:14px;border-radius:999px;background:white;color:#9d174d;flex-shrink:0;box-shadow:0 2px 6px #0001}
+.barisKeranjang{display:flex;justify-content:space-between;align-items:center}
+.judulKeranjang{font-size:18px;font-weight:bold}
+.badge{background:#e91e7f;color:white;border-radius:999px;padding:1px 9px;font-size:14px;margin-left:6px}
+.totalBayar{text-align:right}
+.totalBayar small{color:#78716c}
+.totalBayar b{display:block;color:#e91e7f;font-size:22px;line-height:1.1}
+.isiKeranjang{font-size:15px;color:#57534e;margin-top:6px}
+.isiKeranjang .row{margin:4px 0;font-size:15px}
+.labelBayar{margin:14px 0 6px;font-size:15px}
+.pilihan{display:flex;gap:8px}
+.pilihan button{flex:1;margin:0;background:white;color:#44403c;border:2px solid #e7e5e4;padding:11px 2px;font-size:15px;border-radius:12px}
+.pilihan button.aktif{background:#fdf2f8;color:#9d174d;border-color:#e91e7f}
+.uangcepat{display:flex;gap:7px;margin-top:8px}
+.uangcepat button{flex:1;margin:0;background:#fce7f3;color:#9d174d;padding:9px 2px;font-size:14px;border-radius:999px}
+.barisBayar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.barisBayar input{flex:1;margin:0;padding:11px;font-size:16px}
+.barisBayar span{font-size:15px;white-space:nowrap}
+.aksiBawah{position:fixed;left:0;right:0;bottom:64px;display:flex;gap:10px;padding:10px 15px;background:#fff5f8;z-index:20}
+.aksiBawah button{margin:0;padding:15px 8px;border-radius:14px}
+.aksiBawah .batal{flex:1;background:white;color:#e91e7f;border:2px solid #f9a8d4}
+.aksiBawah .simpanCetak{flex:2;background:#16a34a}
+.navBawah{position:fixed;left:0;right:0;bottom:0;height:64px;background:white;display:flex;border-top:1px solid #fbcfe8;z-index:21}
+.navBawah button{flex:1;margin:0;padding:6px 2px;background:white;color:#78716c;border-radius:0;font-size:12px;font-weight:normal;line-height:1.2}
+.navBawah button .ikonNav{display:block;font-size:22px}
+.navBawah button.aktif{color:#e91e7f;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
-<img src="123d8757-33a6-cc01-8998-0655a4c5e968.jpeg" alt="Logo Super Donat">
-<h1>Super Donat</h1>
-<p>Donat lembut, manis, bikin nagih 🍩</p>
+  <div class="logoDonat">🍩</div>
+  <div class="judulApp"><span class="super">SUPER</span> <span class="donat">DONAT</span><div class="tagline">Manisnya Harimu ✨</div></div>
+  <div class="lonceng">🔔</div>
 </header>
-<div class="grid" id="menu"></div>
-<div id="cart">
-<div id="isi">Keranjang masih kosong</div><br>
-<button id="wa" onclick="pesan()">Pesan lewat WhatsApp</button>
+
+<div class="wrap" id="halamanKasir">
+  <div class="barisAtas">
+    <div class="pantun" id="pantunHariIni"></div>
+    <button class="tombolAllMenu" onclick="buka('allmenu')">All Menu &gt;</button>
+  </div>
+  <div id="peringatan" class="peringatan sembunyi"></div>
+  <div id="menuKasir"></div>
+
+  <div class="box">
+    <div class="barisKeranjang">
+      <div class="judulKeranjang">🛒 Keranjang<span class="badge" id="badgeKeranjang">0</span></div>
+      <div class="totalBayar"><small>Total</small><b id="total">Rp0</b></div>
+    </div>
+    <div class="isiKeranjang" id="keranjang">Belum ada item</div>
+    <p class="labelBayar">Bayar pakai:</p>
+    <div class="pilihan">
+      <button id="metodeTunai" class="aktif" onclick="pilihMetode('Tunai')">💵 Tunai</button>
+      <button id="metodeQRIS" onclick="pilihMetode('QRIS')">📱 QRIS</button>
+      <button id="metodeTransfer" onclick="pilihMetode('Transfer')">🏦 Transfer</button>
+    </div>
+    <div id="bagianTunai">
+      <div class="uangcepat">
+        <button onclick="uangCepat('pas')">Uang Pas</button>
+        <button onclick="uangCepat(10000)">10rb</button>
+        <button onclick="uangCepat(20000)">20rb</button>
+        <button onclick="uangCepat(50000)">50rb</button>
+        <button onclick="uangCepat(100000)">100rb</button>
+      </div>
+      <div class="barisBayar">
+        <input type="number" id="bayar" placeholder="Uang bayar" oninput="hitung()">
+        <span>Kembali: <b id="kembali">Rp0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 id="totalPenjualan">Total Penjualan Hari Ini: Rp0</h3>
+    <div id="totalMetode"></div>
+    <h3>History Per Hari</h3>
+    <p style="font-size:14px;color:#78716c">Klik tanggalnya buat lihat transaksi. Pencet 🗑️ di 1 transaksi kalau salah input, stoknya balik lagi.</p>
+    <div id="history">Belum ada transaksi</div>
+    <button class="merah" onclick="hapusHistoryHariIni()">🗑️ Bersihkan History Hari Ini (Stok Tetap)</button>
+    <button class="abu" onclick="hapusSemuaHistory()">Bersihkan Semua History (Stok Tetap)</button>
+  </div>
 </div>
+
+<div class="wrap sembunyi" id="halamanAllmenu">
+  <div class="row"><button class="tombolAllMenu" onclick="buka('kasir')">&lt; Kembali</button><b>All Menu</b><span></span></div>
+  <div id="menuAll"></div>
+  <button class="hijau" onclick="buka('kasir')">Selesai, Kembali ke Kasir</button>
+</div>
+
+<div class="wrap sembunyi" id="halamanStok">
+  <div class="box">
+    <b>Sisa Stok Donat</b>
+    <div class="stok" id="sisaStok">0 pcs</div>
+    <input type="number" id="stokMasuk" placeholder="Donat masuk, misal 100">
+    <button class="oranye" onclick="tambahStok()">+ Tambah Stok Masuk</button>
+    <button class="pink" onclick="resetStok()">Reset Stok Jadi 0</button>
+  </div>
+
+  <div class="box">
+    <b>Sisa Stok Permen 🍭</b>
+    <div class="stok" id="sisaStokPermen">0 pcs</div>
+    <input type="number" id="stokPermenMasuk" placeholder="Permen masuk, misal 50">
+    <button class="oranye" onclick="tambahStokPermen()">+ Tambah Stok Permen Masuk</button>
+    <button class="pink" onclick="resetStokPermen()">Reset Stok Permen Jadi 0</button>
+  </div>
+
+  <div class="box">
+    <b>Bs (Rusak / Sisa, dikembalikan ke produksi)</b>
+    <div class="stok" id="totalBs" style="color:#ef4444">Bs Hari Ini: 0</div>
+    <input type="number" id="bsInput" placeholder="Tambah Bs, misal 5">
+    <button class="merah" onclick="catatBs()">Catat Bs, Potong Stok</button>
+    <hr>
+    <input type="number" id="bsBaru" placeholder="Ubah Bs hari ini jadi, misal 3">
+    <button class="abu" onclick="ubahBs()">Ubah Bs Hari Ini</button>
+    <button class="pink" onclick="resetBs()">Reset Bs Jadi 0 (Stok Balik)</button>
+  </div>
+</div>
+
+<div class="wrap sembunyi" id="halamanTutup">
+  <div class="box">
+    <h3>🌙 Tutup Harian</h3>
+    <div id="isiTutup"></div>
+    <p>Stok awal hari ini (keisi otomatis dari tutup kemarin):</p>
+    <input type="number" id="stokAwal" placeholder="0" oninput="this.dataset.manual=1;tampilTutup()">
+    <p>Stok awal permen hari ini (keisi otomatis dari tutup kemarin):</p>
+    <input type="number" id="stokAwalPermen" placeholder="0" oninput="this.dataset.manual=1;tampilTutup()">
+    <div id="hasilBalance"></div>
+    <hr>
+    <p><b>Ubah Donat Masuk Hari Ini Jadi:</b></p>
+    <input type="number" id="masukBaru" placeholder="Misal 211">
+    <button class="abu" onclick="ubahMasuk()">Ubah Catatan Donat Masuk (Stok Nggak Berubah)</button>
+    <p><b>Ubah Permen Masuk Hari Ini Jadi:</b></p>
+    <input type="number" id="masukPermenBaru" placeholder="Misal 50">
+    <button class="abu" onclick="ubahMasukPermen()">Ubah Catatan Permen Masuk (Stok Nggak Berubah)</button>
+    <button class="ungu" onclick="tutupHarian()">Tutup Hari Ini &amp; Rekap</button>
+    <p style="font-size:14px;color:#78716c">Habis ditutup, transaksinya masuk rekap di bawah. Klik rekapnya buat lihat rincian.</p>
+  </div>
+  <div class="box">
+    <h3>Rekap Tutup Harian</h3>
+    <div id="riwayatTutup">Belum pernah tutup harian</div>
+  </div>
+</div>
+
+<div class="wrap sembunyi" id="halamanLaporan">
+  <div class="box">
+    <h3 id="judulLaporan">📋 Laporan Sementara</h3>
+    <div id="isiLaporan"></div>
+    <div class="glazeRow">
+      <span class="label">Sudah di'Glaze</span>
+      <div class="plusminus">
+        <button onclick="ubahGlaze('glazeSudah',-1)">-</button>
+        <input type="number" class="glazeInput" id="glazeSudah" placeholder="0" oninput="simpanLaporan()">
+        <button onclick="ubahGlaze('glazeSudah',1)">+</button>
+      </div>
+    </div>
+    <div class="glazeRow">
+      <span class="label">Belum di'Glaze</span>
+      <div class="plusminus">
+        <button onclick="ubahGlaze('glazeBelum',-1)">-</button>
+        <input type="number" class="glazeInput" id="glazeBelum" placeholder="0" oninput="simpanLaporan()">
+        <button onclick="ubahGlaze('glazeBelum',1)">+</button>
+      </div>
+    </div>
+    <p><b>Stok kosong:</b></p>
+    <textarea id="stokKosong" placeholder="Tulis stok yang kosong di sini, misal coklat, keju..." oninput="simpanLaporan()"></textarea>
+    <p style="font-size:14px;color:#78716c">Glaze sama stok kosong kesimpen sendiri per tanggal, nggak usah pencet tombol simpan.</p>
+  </div>
+</div>
+
+<div class="aksiBawah" id="aksiBawah">
+  <button class="batal" onclick="kosongkan()">↩ Batal</button>
+  <button class="simpanCetak" onclick="simpan(true)">🖨️ Simpan &amp; Cetak</button>
+</div>
+
+<div class="navBawah">
+  <button id="tabKasir" class="aktif" onclick="buka('kasir')"><span class="ikonNav">🏠</span>Kasir</button>
+  <button id="tabStok" onclick="buka('stok')"><span class="ikonNav">📦</span>Stok</button>
+  <button id="tabTutup" onclick="buka('tutup')"><span class="ikonNav">🌙</span>Tutup</button>
+  <button id="tabLaporan" onclick="buka('laporan')"><span class="ikonNav">📋</span>Laporan</button>
+</div>
+
 <script>
-const produk=[
-{nama:"Donat Satuan",harga:8000,img:"52fe466d-ac1e-8ea3-4924-9587c72b7765.jpeg"},
-{nama:"Donat Isi 3",harga:22000,img:"449aa072-6f31-d674-a40d-fa6d9d706432.jpeg"},
-{nama:"Donat Isi 6",harga:42000,img:"64d970f4-143c-0d36-a168-0555937452e4.jpeg"},
-{nama:"Donat Mini Isi 12",harga:35000,img:"1f940664-1d35-7495-b2c1-3b7265408de5.jpeg"},
-{nama:"Bomboloni Isi 6",harga:45000,img:"2ecdd461-31c3-45b7-0c2a-6428de0f4309.jpeg"},
-{nama:"Roti Manis",harga:12000,img:"3e79a6f3-4284-0b5f-0809-2ab47e621e61.jpeg"},
-{nama:"Permen",harga:5000,img:"9d77bf92-a1a6-1a0b-7be9-59d8f6d39fd8.jpeg"}
+let data={a:0,b:0,c:0,d:0,e:0,f:0,g:0};
+let harga={a:19000,b:10000,c:3500,d:4000,e:19000,f:25000,g:2500};
+let isi={a:6,b:3,c:1,d:1,e:6,f:12,g:1};
+let nama={a:'Donat isi 6',b:'Donat isi 3',c:'Donat satuan',d:'Permen',e:'Bomboloni isi 6',f:'Donat mini isi 12',g:'Roti manis'};
+let menuDef=[
+  {k:'a',label:'Donat Isi 6 (1 Box)',ikon:'🍩',jumlahIkon:6,ukuranIkon:16},
+  {k:'b',label:'Donat Isi 3 (1 Box)',ikon:'🍩',jumlahIkon:3,ukuranIkon:21},
+  {k:'c',label:'Donat Satuan',ikon:'🍩',jumlahIkon:1,ukuranIkon:34},
+  {k:'d',label:'Permen',ikon:'🍭',jumlahIkon:1,ukuranIkon:34},
+  {k:'e',label:'Bomboloni Isi 6 (1 Box)',ikon:'🧁',jumlahIkon:6,ukuranIkon:16},
+  {k:'f',label:'Donat Mini Isi 12 (1 Box)',ikon:'🍩',jumlahIkon:12,ukuranIkon:11},
+  {k:'g',label:'Roti Manis',ikon:'🍞',jumlahIkon:1,ukuranIkon:34}
 ];
-let keranjang={};
-const rp=n=>"Rp"+n.toLocaleString("id-ID");
-document.getElementById("menu").innerHTML=produk.map((p,i)=>`
-<div class="card"><img src="${p.img}"><h3>${p.nama}</h3>
-<div class="price">${rp(p.harga)}</div>
-<button onclick="tambah(${i})">+ Keranjang</button></div>`).join("");
-function tambah(i){keranjang[i]=(keranjang[i]||0)+1;render()}
-function render(){
-let teks=[],total=0;
-for(let i in keranjang){teks.push(produk[i].nama+" x"+keranjang[i]);total+=produk[i].harga*keranjang[i]}
-document.getElementById("isi").innerHTML=teks.length?teks.join("<br>")+"<br><b>Total: "+rp(total)+"</b>":"Keranjang masih kosong";
+let pantun=[
+  'Pagi-pagi makan donat coklat, jualan hari ini pasti laris manis!',
+  'Jalan-jalan ke Kebon Kopi, pulangnya bawa donat glaze. Semangat jualan hari ini, rezeki datang tanpa jeda!',
+  'Donat bolong tengahnya kosong, hati jangan ikut kosong. Senyum dulu, pembeli datang berbondong-bondong!',
+  'Beli bomboloni isi coklat, makannya sambil senyum-senyum. Hari ini jualan harus semangat, dompet tebal bikin kagum!',
+  'Rezeki itu kayak donat, muter-muter akhirnya sampai juga. Yang penting usaha dan sabar.',
+  'Jangan takut sepi di pagi hari, kadang rezeki datangnya sore. Tetap senyum, tetap melayani.',
+  'Pergi ke pasar beli keju, pulang-pulang bawa cerita. Pembeli senang hatiku pun maju, jualan laris sepanjang masa!',
+  'Hasil tidak akan mengkhianati usaha. Pelan-pelan tapi pasti.',
+  'Donat mini isi dua belas, makannya nggak cukup satu. Jualan hari ini harus ikhlas, biar berkahnya menyatu!',
+  'Senyum itu gratis, tapi bisa bikin pembeli balik lagi.',
+  'Ke Bandung naik kereta, turunnya di stasiun kota. Donat super memang juara, sekali coba pasti ketagihan rasa!',
+  'Hari ini mungkin capek, tapi capek yang menghasilkan itu nikmat.',
+  'Beli roti manis dua ribu lima ratus, rasanya lembut bikin nagih. Jualan semangat jangan putus, rezeki datang bersih!',
+  'Yang sabar melayani, yang ramah menyapa, biasanya yang paling diingat pembeli.',
+  'Donat glaze warna-warni, lihatnya aja udah senang. Jualan hari ini rezeki berseri, pembeli datang terus terang!',
+  'Tidak ada usaha yang sia-sia, semua ada waktunya panen.',
+  'Makan permen rasa stroberi, manisnya nempel di lidah. Semangat pagi jangan berhenti, jualan laris alhamdulillah!',
+  'Fokus saja sama yang bisa dikerjakan hari ini, sisanya serahkan sama Yang Di Atas.',
+  'Jalan santai sore-sore, mampir beli donat satuan. Walau capek jangan kendor, rezeki lagi di perjalanan!',
+  'Pembeli pertama hari ini adalah pembuka pintu rezeki, sambut dengan senyum terbaik.',
+  'Bomboloni bedak gula halus, gigitan pertama langsung lumer. Jualan hari ini harus mulus, semangatnya jangan kendor!',
+  'Sedikit-sedikit lama-lama jadi bukit, yang penting konsisten.',
+  'Donat isi enam satu box, buat oleh-oleh paling pas. Hari ini jualan harus top, pembeli puas hati pun puas!',
+  'Jangan bandingkan jualanmu dengan orang lain, bandingkan dengan dirimu kemarin.',
+  'Pagi cerah burung berkicau, donat hangat baru diangkat. Semangat jualan jangan galau, rezeki datang makin dekat!',
+  'Capek itu wajar, menyerah itu pilihan. Pilih istirahat sebentar lalu lanjut lagi.',
+  'Beli donat topping keju, parutannya melimpah ruah. Senyum ramah itu kunciku, pembeli betah nggak mau pisah!',
+  'Rezeki sudah ada yang mengatur, tugas kita cuma berusaha sebaik-baiknya.',
+  'Roti manis lembut sekali, teman ngopi paling serasi. Jualan hari ini berseri-seri, semoga laris sampai nanti!',
+  'Hari yang baik dimulai dari niat yang baik dan senyum yang tulus.',
+  'Donat super memang beda, sekali gigit langsung jatuh cinta. Semangat jualan hari ini ya, laris manis untuk kita semua!'
+];
+let metode='Tunai';
+let rp=n=>'Rp'+(+n||0).toLocaleString('id-ID');
+let angka=n=>(+n||0).toLocaleString('id-ID');
+let stok=+localStorage.getItem('stokDonat')||0;
+let stokPermen=+localStorage.getItem('stokPermen')||0;
+let formatTgl=d=>d.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'});
+let hariIni=()=>formatTgl(new Date());
+
+function tampilPantun(){
+  let s=new Date();
+  let awal=new Date(s.getFullYear(),0,0);
+  let hariKe=Math.floor((s-awal)/86400000);
+  document.getElementById('pantunHariIni').innerText='✨ '+pantun[hariKe%pantun.length];
 }
-function pesan(){
-let teks=[],total=0;
-for(let i in keranjang){teks.push("- "+produk[i].nama+" x"+keranjang[i]);total+=produk[i].harga*keranjang[i]}
-if(!teks.length)return alert("Pilih donatnya dulu ya");
-let pesan="Halo Super Donat, aku mau pesan:\n"+teks.join("\n")+"\nTotal: "+rp(total);
-window.open("https://wa.me/6281234567890?text="+encodeURIComponent(pesan));
+function totalTerjualSemua(){
+  let total={a:0,b:0,c:0,d:0,e:0,f:0,g:0};
+  ambilHistory().forEach(h=>{
+    let q=qtyDariHistory(h);
+    ['a','b','c','d','e','f','g'].forEach(k=>total[k]+=q[k]);
+  });
+  ambilTutup().forEach(x=>{
+    (x.rincian||[]).forEach(h=>{
+      let q=qtyDariHistory(h);
+      ['a','b','c','d','e','f','g'].forEach(k=>total[k]+=q[k]);
+    });
+  });
+  return total;
 }
+function kartuMenu(m){
+  let ikon='';
+  for(let i=0;i<m.jumlahIkon;i++)ikon+='<span style="font-size:'+m.ukuranIkon+'px">'+m.ikon+'</span>';
+  return '<div class="menu">'+
+    '<div class="menuKiri"><div class="ikonMenu">'+ikon+'</div><div><div class="nama">'+m.label+'</div><div class="harga">'+rp(harga[m.k])+'</div></div></div>'+
+    '<div class="plusminus"><button onclick="kurang(\''+m.k+'\')">-</button><span class="angka" data-jml="'+m.k+'">'+data[m.k]+'</span><button onclick="tambah(\''+m.k+'\')">+</button></div>'+
+  '</div>';
+}
+function tampilMenu(){
+  let total=totalTerjualSemua();
+  let urut=menuDef.slice().sort((x,y)=>{
+    if(total[y.k]!=total[x.k])return total[y.k]-total[x.k];
+    return menuDef.indexOf(x)-menuDef.indexOf(y);
+  });
+  document.getElementById('menuKasir').innerHTML=urut.slice(0,3).map(kartuMenu).join('');
+  document.getElementById('menuAll').innerHTML=urut.slice(3).map(kartuMenu).join('');
+}
+function buka(hal){
+  ['Kasir','Allmenu','Stok','Tutup','Laporan'].forEach(n=>{
+    document.getElementById('halaman'+n).classList.toggle('sembunyi',hal!=n.toLowerCase());
+  });
+  ['Kasir','Stok','Tutup','Laporan'].forEach(n=>{
+    document.getElementById('tab'+n).classList.toggle('aktif',hal==n.toLowerCase()||(hal=='allmenu'&&n=='Kasir'));
+  });
+  document.getElementById('aksiBawah').style.display=(hal=='kasir')?'flex':'none';
+  document.body.style.paddingBottom=(hal=='kasir')?'155px':'90px';
+  window.scrollTo(0,0);
+  if(hal=='tutup')tampilTutup();
+  if(hal=='laporan')tampilLaporan();
+}
+function tampilStok(){
+  document.getElementById('sisaStok').innerText=stok+' pcs';
+  localStorage.setItem('stokDonat',stok);
+}
+function tampilStokPermen(){
+  document.getElementById('sisaStokPermen').innerText=stokPermen+' pcs';
+  localStorage.setItem('stokPermen',stokPermen);
+}
+function peringatan(teks){
+  let p=document.getElementById('peringatan');
+  if(teks){p.innerText=teks;p.classList.remove('sembunyi');window.scrollTo(0,0)}
+  else p.classList.add('sembunyi');
+}
+function ambilMasuk(){try{return JSON.parse(localStorage.getItem('masukDonat')||'{}')}catch(e){return{}}}
+function ambilMasukPermen(){try{return JSON.parse(localStorage.getItem('masukPermen')||'{}')}catch(e){return{}}}
+function tambahStok(){
+  let n=+document.getElementById('stokMasuk').value||0;
+  if(n<=0){alert('Isi dulu donat masuknya');return}
+  stok+=n;document.getElementById('stokMasuk').value='';tampilStok();
+  let m=ambilMasuk();m[hariIni()]=(m[hariIni()]||0)+n;
+  localStorage.setItem('masukDonat',JSON.stringify(m));
+  alert('Stok masuk '+n+', sisa stok sekarang '+stok+' pcs');
+}
+function tambahStokPermen(){
+  let n=+document.getElementById('stokPermenMasuk').value||0;
+  if(n<=0){alert('Isi dulu permen masuknya');return}
+  stokPermen+=n;document.getElementById('stokPermenMasuk').value='';tampilStokPermen();
+  let m=ambilMasukPermen();m[hariIni()]=(m[hariIni()]||0)+n;
+  localStorage.setItem('masukPermen',JSON.stringify(m));
+  alert('Permen masuk '+n+', sisa stok permen sekarang '+stokPermen+' pcs');
+}
+function ubahMasuk(){
+  let baru=document.getElementById('masukBaru').value;
+  if(baru===''){alert('Isi dulu donat masuk yang bener');return}
+  let m=ambilMasuk(),lama=m[hariIni()]||0;
+  m[hariIni()]=+baru;
+  localStorage.setItem('masukDonat',JSON.stringify(m));
+  document.getElementById('masukBaru').value='';
+  tampilTutup();
+  alert('Catatan donat masuk diubah dari '+lama+' jadi '+baru+'. Stok tetap '+stok+' pcs');
+}
+function ubahMasukPermen(){
+  let baru=document.getElementById('masukPermenBaru').value;
+  if(baru===''){alert('Isi dulu permen masuk yang bener');return}
+  let m=ambilMasukPermen(),lama=m[hariIni()]||0;
+  m[hariIni()]=+baru;
+  localStorage.setItem('masukPermen',JSON.stringify(m));
+  document.getElementById('masukPermenBaru').value='';
+  tampilTutup();
+  alert('Catatan permen masuk diubah dari '+lama+' jadi '+baru+'. Stok permen tetap '+stokPermen+' pcs');
+}
+function resetStok(){if(confirm('Reset stok donat jadi 0?')){stok=0;tampilStok()}}
+function resetStokPermen(){if(confirm('Reset stok permen jadi 0?')){stokPermen=0;tampilStokPermen()}}
+
+function ambilBs(){try{return JSON.parse(localStorage.getItem('bsDonat')||'{}')}catch(e){return{}}}
+function tampilBs(){document.getElementById('totalBs').innerText='Bs Hari Ini: '+(ambilBs()[hariIni()]||0)}
+function catatBs(){
+  let n=+document.getElementById('bsInput').value||0;
+  if(n<=0){alert('Isi dulu jumlah Bs-nya');return}
+  if(n>stok){alert('Bs lebih banyak dari sisa stok '+stok+' pcs');return}
+  stok-=n;tampilStok();
+  let bs=ambilBs();bs[hariIni()]=(bs[hariIni()]||0)+n;
+  localStorage.setItem('bsDonat',JSON.stringify(bs));
+  document.getElementById('bsInput').value='';
+  tampilBs();tampilHistory();
+  alert('Bs '+n+' tercatat, sisa stok '+stok+' pcs');
+}
+function ubahBs(){
+  let baru=document.getElementById('bsBaru').value;
+  if(baru===''){alert('Isi dulu Bs barunya');return}
+  baru=+baru;
+  let bs=ambilBs(),lama=bs[hariIni()]||0,selisih=baru-lama;
+  if(selisih>stok){alert('Stok nggak cukup, sisa stok '+stok+' pcs');return}
+  stok-=selisih;tampilStok();
+  bs[hariIni()]=baru;
+  localStorage.setItem('bsDonat',JSON.stringify(bs));
+  document.getElementById('bsBaru').value='';
+  tampilBs();tampilHistory();
+  alert('Bs diubah dari '+lama+' jadi '+baru+', sisa stok '+stok+' pcs');
+}
+function resetBs(){
+  let bs=ambilBs(),lama=bs[hariIni()]||0;
+  if(lama==0){alert('Bs hari ini udah 0');return}
+  if(!confirm('Reset Bs '+lama+' jadi 0? Stok balik '+lama+' pcs'))return;
+  stok+=lama;tampilStok();
+  bs[hariIni()]=0;
+  localStorage.setItem('bsDonat',JSON.stringify(bs));
+  tampilBs();tampilHistory();
+}
+
+function kepotong(){return data.a*6+data.b*3+data.c}
+function tambah(k){
+  if(k=='d'){
+    if(data.d+1>stokPermen){peringatan('⚠️ Stok permen nggak cukup, sisa '+stokPermen+' pcs. Tambah stok permen dulu di menu Stok');return}
+  }else if(k=='a'||k=='b'||k=='c'){
+    if(kepotong()+isi[k]>stok){peringatan('⚠️ Stok donat nggak cukup, sisa '+stok+' pcs. Tambah stok dulu di menu Stok');return}
+  }
+  peringatan('');
+  data[k]++;tampil();
+}
+function kurang(k){data[k]=Math.max(0,data[k]-1);tampil()}
+function totalHarga(){return ['a','b','c','d','e','f','g'].reduce((s,k)=>s+data[k]*harga[k],0)}
+function tampil(){
+  document.querySelectorAll('[data-jml]').forEach(el=>{
+    el.innerText=data[el.dataset.jml];
+  });
+  let html='',jumlahItem=0;
+  ['a','b','c','d','e','f','g'].forEach(k=>{
+    jumlahItem+=data[k];
+    if(data[k]>0)html+='<div class="row"><span>'+nama[k]+' x'+data[k]+'</span><b>'+rp(data[k]*harga[k])+'</b></div>';
+  });
+  document.getElementById('keranjang').innerHTML=html||'Belum ada item';
+  document.getElementById('badgeKeranjang').innerText=jumlahItem;
+  hitung();
+}
+function pilihMetode(m){
+  metode=m;
+  ['Tunai','QRIS','Transfer'].forEach(x=>{
+    document.getElementById('metode'+x).classList.toggle('aktif',x==m);
+  });
+  document.getElementById('bagianTunai').classList.toggle('sembunyi',m!='Tunai');
+  hitung();
+}
+function uangCepat(n){
+  document.getElementById('bayar').value=(n=='pas'?totalHarga():n);
+  hitung();
+}
+function hitung(){
+  let t=totalHarga();
+  document.getElementById('total').innerText=rp(t);
+  let bayar=+document.getElementById('bayar').value||0;
+  document.getElementById('kembali').innerText=rp(bayar?bayar-t:0);
+}
+function kosongkan(){
+  data={a:0,b:0,c:0,d:0,e:0,f:0,g:0};
+  document.getElementById('bayar').value='';
+  pilihMetode('Tunai');
+  tampil();
+}
+
+function ambilHistory(){
+  try{let h=JSON.parse(localStorage.getItem('historyDonat')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}
+}
+function ambilTutup(){
+  try{let t=JSON.parse(localStorage.getItem('tutupDonat')||'[]');return Array.isArray(t)?t:[]}catch(e){return[]}
+}
+function qtyDariHistory(h){
+  let teks=String(h.isi||''),q={a:0,b:0,c:0,d:0,e:0,f:0,g:0},m;
+  let pola=/Donat isi 6 x(\d+)|Donat isi 3 x(\d+)|Donat satuan x(\d+)|Permen x(\d+)|Bomboloni isi 6 x(\d+)|Donat mini isi 12 x(\d+)|Roti manis x(\d+)/g;
+  while((m=pola.exec(teks))!==null){
+    if(m[1])q.a+=+m[1];
+    if(m[2])q.b+=+m[2];
+    if(m[3])q.c+=+m[3];
+    if(m[4])q.d+=+m[4];
+    if(m[5])q.e+=+m[5];
+    if(m[6])q.f+=+m[6];
+    if(m[7])q.g+=+m[7];
+  }
+  return q;
+}
+function pcsDariHistory(h){
+  if(h.pcs)return +h.pcs;
+  let q=qtyDariHistory(h);return q.a*6+q.b*3+q.c;
+}
+function hapusSatu(index){
+  let hist=ambilHistory(),h=hist[index];
+  if(!h)return;
+  if(!confirm('Hapus transaksi '+rp(h.total)+' ini? Stoknya balik lagi'))return;
+  let q=qtyDariHistory(h);
+  stok+=pcsDariHistory(h);tampilStok();
+  stokPermen+=q.d;tampilStokPermen();
+  hist.splice(index,1);
+  localStorage.setItem('historyDonat',JSON.stringify(hist));
+  tampilMenu();tampil();tampilHistory();
+}
+function hapusHistoryHariIni(){
+  let hist=ambilHistory();
+  let hari=hist.filter(h=>h.tanggal==hariIni());
+  if(!hari.length){alert('History hari ini udah kosong');return}
+  if(!confirm('Bersihkan '+hari.length+' transaksi hari ini? Stok tetap'))return;
+  localStorage.setItem('historyDonat',JSON.stringify(hist.filter(h=>h.tanggal!=hariIni())));
+  tampilMenu();tampil();tampilHistory();
+}
+function hapusSemuaHistory(){
+  if(!confirm('Bersihkan SEMUA history? Stok tetap'))return;
+  localStorage.setItem('historyDonat','[]');
+  tampilMenu();tampil();tampilHistory();
+}
+
+function hitungHariIni(){
+  let hist=ambilHistory().filter(h=>h.tanggal==hariIni());
+  let q={a:0,b:0,c:0,d:0,e:0,f:0,g:0};
+  let perMetode={Tunai:0,QRIS:0,Transfer:0};
+  hist.forEach(h=>{
+    let x=qtyDariHistory(h);
+    ['a','b','c','d','e','f','g'].forEach(k=>q[k]+=x[k]);
+    perMetode[h.metode||'Tunai']=(perMetode[h.metode||'Tunai']||0)+(+h.total||0);
+  });
+  return {
+    transaksi:hist.length,
+    penjualan:hist.reduce((s,h)=>s+(+h.total||0),0),
+    qty:q,perMetode:perMetode,
+    terjual:hist.reduce((s,h)=>s+pcsDariHistory(h),0),
+    masuk:ambilMasuk()[hariIni()]||0,
+    masukPermen:ambilMasukPermen()[hariIni()]||0,
+    bs:ambilBs()[hariIni()]||0
+  };
+}
+function stokAwalOtomatis(kunci,field){
+  try{
+    let s=JSON.parse(localStorage.getItem(kunci)||'null');
+    if(s&&s.tanggal==hariIni())return s.jumlah;
+  }catch(e){}
+  let t=ambilTutup();
+  let terakhir=t[t.length-1];
+  if(terakhir&&terakhir.tanggal!=hariIni())return terakhir[field]||0;
+  return 0;
+}
+function gabungRekap(r){
+  let rekapHariIni=ambilTutup().filter(x=>x.tanggal==hariIni()).pop();
+  let awal=stokAwalOtomatis('stokAwalDonat','sisa');
+  let awalPermen=stokAwalOtomatis('stokAwalPermen','sisaPermen');
+  if(rekapHariIni){
+    awal=(rekapHariIni.sisa||0)-(rekapHariIni.masuk||0)+(rekapHariIni.terjual||0)+(rekapHariIni.bs||0);
+    awalPermen=(rekapHariIni.sisaPermen||0)-(rekapHariIni.masukPermen||0)+(rekapHariIni.terjualPermen||0);
+    r.penjualan+=rekapHariIni.penjualan||0;
+    r.terjual+=rekapHariIni.terjual||0;
+    r.transaksi+=rekapHariIni.transaksi||0;
+    if(rekapHariIni.perMetode){
+      r.perMetode.Tunai+=rekapHariIni.perMetode.Tunai||0;
+      r.perMetode.QRIS+=rekapHariIni.perMetode.QRIS||0;
+      r.perMetode.Transfer+=rekapHariIni.perMetode.Transfer||0;
+    }
+    (rekapHariIni.rincian||[]).forEach(h=>{
+      let x=qtyDariHistory(h);
+      ['a','b','c','d','e','f','g'].forEach(k=>r.qty[k]+=x[k]);
+    });
+  }
+  return {rekap:rekapHariIni,awal:awal,awalPermen:awalPermen};
+}
+function tampilTutup(){
+  let inputAwal=document.getElementById('stokAwal');
+  let inputAwalPermen=document.getElementById('stokAwalPermen');
+  let r=hitungHariIni();
+  let transaksiBaru=r.transaksi;
+  let g=gabungRekap(r);
+  if(!inputAwal.dataset.manual)inputAwal.value=g.awal;
+  if(!inputAwalPermen.dataset.manual)inputAwalPermen.value=g.awalPermen;
+  let awal=+inputAwal.value||0;
+  let awalPermen=+inputAwalPermen.value||0;
+  let totalDonat=awal+r.masuk;
+  let totalPermen=awalPermen+r.masukPermen;
+  document.getElementById('isiTutup').innerHTML=
+    '<div class="row"><span>Tanggal</span><b>'+hariIni()+'</b></div>'+
+    '<div class="row"><span>Stok awal hari ini</span><b>'+awal+' pcs</b></div>'+
+    '<div class="row"><span>Donat masuk hari ini</span><b>'+r.masuk+' pcs</b></div>'+
+    '<div class="row totalHari"><span><b>Total donat hari ini</b><br><small>'+awal+' + '+r.masuk+'</small></span><b>'+totalDonat+' pcs</b></div>'+
+    '<div class="row"><span>Terjual</span><b>'+r.terjual+' pcs</b></div>'+
+    '<div class="row"><span>Bs</span><b>'+r.bs+' pcs</b></div>'+
+    '<div class="row"><span>Sisa stok di sistem</span><b>'+stok+' pcs</b></div><hr>'+
+    '<div class="row"><span>Stok awal permen</span><b>'+awalPermen+' pcs</b></div>'+
+    '<div class="row"><span>Permen masuk hari ini</span><b>'+r.masukPermen+' pcs</b></div>'+
+    '<div class="row totalHari"><span><b>Total permen hari ini</b><br><small>'+awalPermen+' + '+r.masukPermen+'</small></span><b>'+totalPermen+' pcs</b></div>'+
+    '<div class="row"><span>Permen terjual</span><b>'+r.qty.d+' pcs</b></div>'+
+    '<div class="row"><span>Sisa stok permen di sistem</span><b>'+stokPermen+' pcs</b></div><hr>'+
+    '<div class="row"><span>Donat isi 6</span><b>'+r.qty.a+' box</b></div>'+
+    '<div class="row"><span>Donat isi 3</span><b>'+r.qty.b+' box</b></div>'+
+    '<div class="row"><span>Donat satuan</span><b>'+r.qty.c+' pcs</b></div>'+
+    '<div class="row"><span>Permen 🍭</span><b>'+r.qty.d+' pcs</b></div>'+
+    '<div class="row"><span>Bomboloni isi 6</span><b>'+r.qty.e+' box</b></div>'+
+    '<div class="row"><span>Donat mini isi 12</span><b>'+r.qty.f+' box</b></div>'+
+    '<div class="row"><span>Roti manis</span><b>'+r.qty.g+' pcs</b></div>'+
+    '<div class="row"><span>Jumlah transaksi</span><b>'+r.transaksi+'</b></div>'+
+    '<div class="row"><span>💵 Tunai</span><b>'+rp(r.perMetode.Tunai)+'</b></div>'+
+    '<div class="row"><span>📱 QRIS</span><b>'+rp(r.perMetode.QRIS)+'</b></div>'+
+    '<div class="row"><span>🏦 Transfer</span><b>'+rp(r.perMetode.Transfer)+'</b></div>'+
+    '<div class="row"><span>Total penjualan</span><b>'+rp(r.penjualan)+'</b></div>';
+  let seharusnya=totalDonat-r.terjual-r.bs;
+  let selisih=stok-seharusnya;
+  let seharusnyaPermen=totalPermen-r.qty.d;
+  let selisihPermen=stokPermen-seharusnyaPermen;
+  let sudahTutup=g.rekap&&transaksiBaru==0;
+  document.getElementById('hasilBalance').innerHTML=
+    '<div class="row"><span>Sisa seharusnya</span><b>'+seharusnya+' pcs</b></div>'+
+    (selisih==0
+      ?'<div class="balance ok">✅ '+(sudahTutup?'Sudah ditutup, balance':'Balance')+'</div>'
+      :'<div class="balance nggak">❌ Selisih '+selisih+' pcs</div>')+
+    '<div class="row"><span>Sisa permen seharusnya</span><b>'+seharusnyaPermen+' pcs</b></div>'+
+    (selisihPermen==0
+      ?'<div class="balance ok">✅ Permen '+(sudahTutup?'sudah ditutup, balance':'Balance')+'</div>'
+      :'<div class="balance nggak">❌ Permen Selisih '+selisihPermen+' pcs</div>');
+  tampilRiwayatTutup();
+}
+function ambilLaporan(){
+  try{return JSON.parse(localStorage.getItem('laporanDonat')||'{}')}catch(e){return{}}
+}
+function simpanLaporan(){
+  let semua=ambilLaporan();
+  semua[hariIni()]={
+    glazeSudah:document.getElementById('glazeSudah').value,
+    glazeBelum:document.getElementById('glazeBelum').value,
+    stokKosong:document.getElementById('stokKosong').value
+  };
+  localStorage.setItem('laporanDonat',JSON.stringify(semua));
+}
+function ubahGlaze(id,delta){
+  let input=document.getElementById(id);
+  input.value=Math.max(0,(+input.value||0)+delta);
+  simpanLaporan();
+}
+function tampilLaporan(){
+  let r=hitungHariIni();
+  let transaksiBaru=r.transaksi;
+  let g=gabungRekap(r);
+  let totalDonat=g.awal+r.masuk;
+  let sudahTutup=g.rekap&&transaksiBaru==0;
+  document.getElementById('judulLaporan').innerText=sudahTutup?'📋 Laporan Akhir':'📋 Laporan Sementara';
+  document.getElementById('isiLaporan').innerHTML=
+    '<div class="row"><span>Tanggal</span><b>'+hariIni()+'</b></div>'+
+    '<div class="row"><span style="font-size:20px"><b>Hasil penjualan</b></span><b class="penjualanBesar">'+rp(r.penjualan)+'</b></div>'+
+    '<div class="row"><span>💵 Tunai</span><b>'+rp(r.perMetode.Tunai)+'</b></div>'+
+    '<div class="row"><span>📱 QRIS</span><b>'+rp(r.perMetode.QRIS)+'</b></div>'+
+    '<div class="row"><span>🏦 Transfer</span><b>'+rp(r.perMetode.Transfer)+'</b></div>'+
+    '<div class="row totalHari"><span><b>Donat total</b><br><small>'+g.awal+' + '+r.masuk+'</small></span><b>'+totalDonat+' pcs</b></div>'+
+    '<div class="row totalHari"><span><b>Sisa donat</b></span><b>'+stok+' pcs</b></div>';
+  let lap=ambilLaporan()[hariIni()]||{};
+  document.getElementById('glazeSudah').value=lap.glazeSudah||'';
+  document.getElementById('glazeBelum').value=lap.glazeBelum||'';
+  document.getElementById('stokKosong').value=lap.stokKosong||'';
+}
+function tampilRiwayatTutup(){
+  let t=ambilTutup();
+  document.getElementById('riwayatTutup').innerHTML=t.length
+    ?t.slice().reverse().map(x=>{
+      let rincian=(x.rincian&&x.rincian.length)
+        ?x.rincian.map(h=>'<div style="margin:8px 0">'+(h.jam||'')+' | '+String(h.isi||'').replace(/\n/g,', ')+' | '+(h.metode||'Tunai')+' | <b>'+rp(h.total)+'</b></div>').join('')
+        :'<div style="margin:8px 0">Rincian transaksi nggak kesimpen di rekap lama ini</div>';
+      let totalDonat=(x.sisa||0)+(x.terjual||0)+(x.bs||0);
+      let awalDonat=totalDonat-(x.masuk||0);
+      let totalPermen=(x.sisaPermen||0)+(x.terjualPermen||0);
+      let awalPermen=totalPermen-(x.masukPermen||0);
+      return '<details><summary>'+x.tanggal+' | Penjualan '+rp(x.penjualan)+' | Sisa '+x.sisa+(x.sisaPermen!==undefined?' | Sisa permen '+x.sisaPermen:'')+'</summary>'+
+        '<div style="margin:10px 0">'+
+        (x.perMetode?'Tunai '+rp(x.perMetode.Tunai)+', QRIS '+rp(x.perMetode.QRIS)+', Transfer '+rp(x.perMetode.Transfer)+'<br>':'')+
+        'Stok awal '+awalDonat+' + Donat masuk '+(x.masuk||0)+' = <b>Total donat '+totalDonat+'</b><br>'+
+        'Terjual '+x.terjual+' | Bs '+x.bs+' | Sisa donat '+x.sisa+
+        (x.sisaPermen!==undefined?'<br>Stok awal permen '+awalPermen+' + Permen masuk '+(x.masukPermen||0)+' = <b>Total permen '+totalPermen+'</b><br>Permen terjual '+(x.terjualPermen||0)+' | Sisa permen '+x.sisaPermen:'')+
+        '<hr>'+rincian+'</div></details>';
+    }).join('')
+    :'Belum pernah tutup harian';
+}
+function tutupHarian(){
+  let r=hitungHariIni();
+  let rekapHariIni=ambilTutup().filter(x=>x.tanggal==hariIni()).pop();
+  if(rekapHariIni&&r.transaksi==0){alert('Hari ini udah ditutup, rekapnya udah ada di bawah');return}
+  if(!confirm('Tutup hari ini? Penjualan '+rp(r.penjualan)+', sisa donat '+stok+' pcs dan sisa permen '+stokPermen+' pcs jadi stok awal besok. Transaksinya masuk rekap'))return;
+  let t=ambilTutup();
+  let rincian=ambilHistory().filter(h=>h.tanggal==hariIni());
+  t.push({tanggal:hariIni(),penjualan:r.penjualan,perMetode:r.perMetode,terjual:r.terjual,bs:r.bs,masuk:r.masuk,sisa:stok,masukPermen:r.masukPermen,terjualPermen:r.qty.d,sisaPermen:stokPermen,transaksi:r.transaksi,rincian:rincian});
+  localStorage.setItem('tutupDonat',JSON.stringify(t));
+  let besok=new Date();besok.setDate(besok.getDate()+1);
+  localStorage.setItem('stokAwalDonat',JSON.stringify({tanggal:formatTgl(besok),jumlah:stok}));
+  localStorage.setItem('stokAwalPermen',JSON.stringify({tanggal:formatTgl(besok),jumlah:stokPermen}));
+  localStorage.setItem('historyDonat',JSON.stringify(ambilHistory().filter(h=>h.tanggal!=hariIni())));
+  tampilHistory();tampilTutup();
+  alert('Udah ditutup. Sisa donat '+stok+' pcs dan sisa permen '+stokPermen+' pcs jadi stok awal besok otomatis');
+}
+
+function cetakThermer(bagian){
+  let entries={};
+  bagian.forEach((b,i)=>{
+    entries[i]={type:0,content:b.teks,bold:b.bold||0,align:b.align||0,format:b.format||0};
+  });
+  window.location.href='thermer://?data='+encodeURIComponent(JSON.stringify(entries));
+}
+function simpan(cetak){
+  let t=totalHarga();
+  if(t==0){alert('Pilih menu dulu, pencet tombol + nya');return}
+  if(kepotong()>stok){alert('Stok donat nggak cukup!');return}
+  if(data.d>stokPermen){alert('Stok permen nggak cukup!');return}
+  let bayar=metode=='Tunai'?(+document.getElementById('bayar').value||t):t;
+  let s=new Date();
+  let bulan=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  let jam=String(s.getHours()).padStart(2,'0')+':'+String(s.getMinutes()).padStart(2,'0');
+  let nomor=(+localStorage.getItem('nomorStruk')||928)+1;
+  localStorage.setItem('nomorStruk',nomor);
+
+  let isiMenu='',isiHist='';
+  ['a','b','c','d','e','f','g'].forEach(k=>{
+    if(data[k]>0){
+      isiMenu+=nama[k]+'<br />'+data[k]+'x '+angka(harga[k])+' '+angka(data[k]*harga[k])+'<br />';
+      isiHist+=nama[k]+' x'+data[k]+' '+rp(data[k]*harga[k])+'\n';
+    }
+  });
+
+  let bagian=[
+    {teks:'Donat super',bold:1,align:1,format:0},
+    {teks:'Jl. Kebon Kopi<br />Kota Bandung<br />-',align:1},
+    {teks:s.getDate()+' '+bulan[s.getMonth()]+' '+s.getFullYear()+' '+jam+' #'+nomor+'<br />--------------------------------<br />'+isiMenu+'--------------------------------<br />Total '+rp(t)+'<br />'+metode+' '+rp(bayar)+(bayar>t?'<br />Kembali '+rp(bayar-t):'')+'<br /> '},
+    {teks:'Terima kasih',align:1}
+  ];
+
+  let pcs=kepotong();
+  stok-=pcs;tampilStok();
+  stokPermen-=data.d;tampilStokPermen();
+  let hist=ambilHistory();
+  hist.push({tanggal:hariIni(),jam:jam,isi:isiHist.trim(),total:t,pcs:pcs,metode:metode});
+  localStorage.setItem('historyDonat',JSON.stringify(hist));
+  kosongkan();tampilMenu();tampil();tampilHistory();
+  if(cetak)cetakThermer(bagian);
+}
+
+function tampilHistory(){
+  let hist=ambilHistory();
+  let bs=ambilBs();
+  let r=hitungHariIni();
+  document.getElementById('totalPenjualan').innerText='Total Penjualan Hari Ini: '+rp(r.penjualan);
+  document.getElementById('totalMetode').innerHTML=
+    '<div class="row"><span>💵 Tunai</span><b>'+rp(r.perMetode.Tunai)+'</b></div>'+
+    '<div class="row"><span>📱 QRIS</span><b>'+rp(r.perMetode.QRIS)+'</b></div>'+
+    '<div class="row"><span>🏦 Transfer</span><b>'+rp(r.perMetode.Transfer)+'</b></div>';
+  let hariIniSaja=[];
+  hist.forEach((h,index)=>{
+    if((h.tanggal||hariIni())==hariIni())hariIniSaja.push({h:h,index:index});
+  });
+  if(!hariIniSaja.length && !(bs[hariIni()]||0)){
+    document.getElementById('history').innerHTML='Belum ada transaksi';return;
+  }
+  let isi='';
+  hariIniSaja.slice().reverse().forEach(x=>{
+    let teks=String(x.h.isi||x.h.item||x.h.items||'Transaksi');
+    isi+='<div style="margin:10px 0">'+(x.h.jam||'')+' | '+teks.replace(/\n/g,', ')+' | '+(x.h.metode||'Tunai')+' | <b>'+rp(x.h.total)+'</b><br><button class="hapus" onclick="hapusSatu('+x.index+')">🗑️</button></div>';
+  });
+  document.getElementById('history').innerHTML=
+    '<button class="tanggalHistory" onclick="document.getElementById(\'isiHistory\').classList.toggle(\'sembunyi\')">'+hariIni()+'&nbsp;&nbsp; Total '+rp(r.penjualan)+'&nbsp;&nbsp; Bs: '+(bs[hariIni()]||0)+'&nbsp;&nbsp; ▼</button>'+
+    '<div id="isiHistory" class="sembunyi">'+isi+'</div>';
+}
+tampilPantun();tampilMenu();tampilStok();tampilStokPermen();tampilBs();tampil();tampilHistory();
 </script>
 </body>
 </html>
