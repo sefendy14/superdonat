@@ -793,8 +793,7 @@ function barisStok(nama,gambar,jumlah,kunci){
   </div>`;
 }
 function tampilStokBaru(){
-  let el=document.getElementById('stok');
-  if(!el)return;
+ let s=document.getElementById('sisaStok');let el=document.getElementById('stokBaru');if(!el&&s){el=document.createElement('div');el.id='stokBaru';s.closest('.box').before(el)}if(!el)return;
   el.innerHTML=`<h2 style="margin:4px 0 14px">Stok Hari Ini</h2>`
   +barisStok('Donat',gambarMenu('a'),stok,'donat')
   +barisStok('Bomboloni',gambarMenu('e'),stokBombo,'bombo')
