@@ -962,3 +962,21 @@ function simpan(cetak){
   setTimeout(()=>{window._lagiSimpan=false},2000);
 }
 </script>
+<script>
+function tampilStok(){
+  localStorage.setItem('stokDonat',stok);
+  let e=document.getElementById('sisaStok');
+  if(e)e.innerText=stok+' pcs';
+  if(window.renderStokFoto)try{renderStokFoto()}catch(_){}
+}
+function tampilStokPermen(){
+  localStorage.setItem('stokPermen',stokPermen);
+  let e=document.getElementById('sisaStokPermen');
+  if(e)e.innerText=stokPermen+' pcs';
+  if(window.renderStokFoto)try{renderStokFoto()}catch(_){}
+}
+function tampilBs(){
+  let e=document.getElementById('totalBs');
+  if(e)e.innerText='Bs Hari Ini: '+(ambilBs()[hariIni()]||0);
+}
+</script>
