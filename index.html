@@ -1048,3 +1048,18 @@ window.tampilLaporan=function(){
   }
 };
 </script>
+<script>
+let laporanSebelumGlaze2=window.tampilLaporan;
+window.tampilLaporan=function(){
+  laporanSebelumGlaze2();
+  let el=document.getElementById('kartuLaporan');
+  if(!el)return;
+  ["Sudah di'Glaze","Belum di'Glaze"].forEach(function(kata){
+    let calon=[...document.querySelectorAll('#halamanLaporan div')].filter(function(d){
+      return d.textContent.includes(kata)&&d.querySelector('input');
+    });
+    calon.sort(function(a,b){return a.textContent.length-b.textContent.length});
+    if(calon[0])el.before(calon[0]);
+  });
+};
+</script>
