@@ -987,3 +987,52 @@ if(!localStorage.getItem('koreksiStok2812')){
   localStorage.setItem('koreksiStok2812','1');
 }
 </script>
+<script>
+window.stokBombo=+localStorage.getItem('stokBombo')||0;
+window.stokMini=+localStorage.getItem('stokMini')||0;
+window.stokRoti=+localStorage.getItem('stokRoti')||0;
+let asliLaporan=window.tampilLaporan;
+window.tampilLaporan=function(){
+  asliLaporan();
+  let r=hitungHariIni();
+  let g=gabungRekap(r);
+  function kartu(judul,total,sisa){
+    return '<div style="background:#fce7f3;border-radius:14px;padding:12px">'+
+      '<b style="color:#e91e7f;font-size:17px">'+judul+'</b>'+
+      '<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Total</span><b style="color:#e91e7f">'+total+' pcs</b></div>'+
+      '<div style="display:flex;justify-content:space-between"><span>Sisa</span><b style="color:#e91e7f">'+sisa+' pcs</b></div></div>';
+  }
+  let isi=document.getElementById('isiLaporan');
+  let el=document.getElementById('kartuLaporan');
+  if(!el){el=document.createElement('div');el.id='kartuLaporan';isi.after(el)}
+  el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">'+
+    kartu('Bomboloni',stokBombo+r.qty.e*6,stokBombo)+
+    kartu('Donat mini',stokMini+r.qty.f*12,stokMini)+
+    kartu('Roti manis',stokRoti+r.qty.g,stokRoti)+
+    kartu('Permen',g.awalPermen+r.masukPermen,stokPermen)+
+  '</div>';
+};
+let asliSimpan=window.simpan;
+window.simpan=function(cetak){
+  let e=data.e,f=data.f,g=data.g;
+  let histSebelum=ambilHistory().length;
+  asliSimpan(cetak);
+  if(ambilHistory().length>histSebelum){
+    stokBombo-=e*6;localStorage.setItem('stokBombo',stokBombo);
+    stokMini-=f*12;localStorage.setItem('stokMini',stokMini);
+    stokRoti-=g;localStorage.setItem('stokRoti',stokRoti);
+  }
+};
+let asliHapusSatu=window.hapusSatu;
+window.hapusSatu=function(index){
+  let h=ambilHistory()[index];
+  let sebelum=ambilHistory().length;
+  asliHapusSatu(index);
+  if(h&&ambilHistory().length<sebelum){
+    let q=qtyDariHistory(h);
+    stokBombo+=q.e*6;localStorage.setItem('stokBombo',stokBombo);
+    stokMini+=q.f*12;localStorage.setItem('stokMini',stokMini);
+    stokRoti+=q.g;localStorage.setItem('stokRoti',stokRoti);
+  }
+};
+</script>
