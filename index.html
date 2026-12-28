@@ -980,3 +980,10 @@ function tampilBs(){
   if(e)e.innerText='Bs Hari Ini: '+(ambilBs()[hariIni()]||0);
 }
 </script>
+<script>
+if(!localStorage.getItem('koreksiStok2812')){
+  stok-=3;
+  localStorage.setItem('stokDonat',stok);
+  localStorage.setItem('koreksiStok2812','1');
+}
+</script>
