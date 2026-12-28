@@ -1036,3 +1036,15 @@ window.hapusSatu=function(index){
   }
 };
 </script>
+<script>
+let laporanSebelumGlaze=window.tampilLaporan;
+window.tampilLaporan=function(){
+  laporanSebelumGlaze();
+  let el=document.getElementById('kartuLaporan');
+  if(el){
+    document.querySelectorAll('#halamanLaporan .glazeRow').forEach(function(row){
+      el.before(row);
+    });
+  }
+};
+</script>
