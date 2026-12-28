@@ -920,3 +920,45 @@ renderStokFoto();
 renderStokFoto();
 },1200);
 </script>
+<script>
+function simpan(cetak){
+  if(window._lagiSimpan)return;
+  let t=totalHarga();
+  if(t==0){alert('Pilih menu dulu, pencet tombol + nya');return}
+  if(kepotong()>stok){alert('Stok donat nggak cukup!');return}
+  if(data.d>stokPermen){alert('Stok permen nggak cukup!');return}
+  window._lagiSimpan=true;
+  try{
+    let bayar=metode=='Tunai'?(+document.getElementById('bayar').value||t):t;
+    let s=new Date();
+    let bulan=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    let jam=String(s.getHours()).padStart(2,'0')+':'+String(s.getMinutes()).padStart(2,'0');
+    let nomor=(+localStorage.getItem('nomorStruk')||928)+1;
+    let isiMenu='',isiHist='';
+    ['a','b','c','d','e','f','g'].forEach(k=>{
+      if(data[k]>0){
+        isiMenu+=nama[k]+'<br />'+data[k]+'x '+angka(harga[k])+' '+angka(data[k]*harga[k])+'<br />';
+        isiHist+=nama[k]+' x'+data[k]+' '+rp(data[k]*harga[k])+'\n';
+      }
+    });
+    let bagian=[
+      {teks:'Donat super',bold:1,align:1,format:0},
+      {teks:'Jl. Kebon Kopi<br />Kota Bandung<br />-',align:1},
+      {teks:s.getDate()+' '+bulan[s.getMonth()]+' '+s.getFullYear()+' '+jam+' #'+nomor+'<br />--------------------------------<br />'+isiMenu+'--------------------------------<br />Total '+rp(t)+'<br />'+metode+' '+rp(bayar)+(bayar>t?'<br />Kembali '+rp(bayar-t):'')+'<br /> '},
+      {teks:'Terima kasih',align:1}
+    ];
+    let pcs=kepotong();
+    let hist=ambilHistory();
+    hist.push({tanggal:hariIni(),jam:jam,isi:isiHist.trim(),total:t,pcs:pcs,metode:metode});
+    localStorage.setItem('historyDonat',JSON.stringify(hist));
+    localStorage.setItem('nomorStruk',nomor);
+    stok-=pcs;tampilStok();
+    stokPermen-=data.d;tampilStokPermen();
+    kosongkan();tampilMenu();tampil();tampilHistory();
+    if(cetak)cetakThermer(bagian);
+  }catch(e){
+    alert('Gagal simpan, stok TIDAK kepotong. Error: '+e.message);
+  }
+  setTimeout(()=>{window._lagiSimpan=false},2000);
+}
+</script>
