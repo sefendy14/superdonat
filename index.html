@@ -1071,3 +1071,57 @@ window.tampilLaporan=function(){
 #isiLaporan>*{margin-top:3px!important;margin-bottom:3px!important;padding-top:5px!important;padding-bottom:5px!important}
 #halamanLaporan input{height:36px!important}
 </style>
+<script>
+(function(){
+function ambilBsLaporan(){
+  try{return JSON.parse(localStorage.getItem('bsLaporan')||'{}')}catch(e){return{}}
+}
+function pasangBsLaporan(judul,kunci){
+  var kotak=null;
+  document.querySelectorAll('#halamanLaporan div').forEach(function(d){
+    if(d.innerText && d.innerText.indexOf(judul)>-1 && d.innerText.indexOf('Sisa')>-1){
+      if(!kotak || d.innerText.length<kotak.innerText.length) kotak=d;
+    }
+  });
+  if(!kotak || kotak.querySelector('.bs-laporan')) return;
+  var wrap=document.createElement('div');
+  wrap.className='bs-laporan';
+  wrap.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-top:10px';
+  wrap.innerHTML='<span style="font-size:17px;font-weight:bold">Bs</span>'+
+    '<input type="number" placeholder="0" style="width:72px;margin:0;padding:10px 4px;text-align:center;font-size:22px;font-weight:bold">';
+  var input=wrap.querySelector('input');
+  var semua=ambilBsLaporan();
+  input.value=(semua[hariIni()]&&semua[hariIni()][kunci])||'';
+  input.addEventListener('change',function(){
+    var s=ambilBsLaporan();
+    if(!s[hariIni()])s[hariIni()]={};
+    var lama=+s[hariIni()][kunci]||0;
+    var baru=Math.max(0,+input.value||0);
+    var selisih=baru-lama;
+    var stokSekarang=(kunci=='bombo'?stokBombo:stokMini);
+    if(selisih>stokSekarang){
+      alert('Bs lebih dari sisa stok '+judul+' '+stokSekarang+' pcs');
+      input.value=lama||'';
+      return;
+    }
+    if(kunci=='bombo'){
+      stokBombo-=selisih;
+      localStorage.setItem('stokBombo',stokBombo);
+    }else{
+      stokMini-=selisih;
+      localStorage.setItem('stokMini',stokMini);
+    }
+    s[hariIni()][kunci]=baru;
+    localStorage.setItem('bsLaporan',JSON.stringify(s));
+    input.value=baru||'';
+    if(window.renderStokFoto)try{renderStokFoto()}catch(e){}
+    alert('Bs '+judul+' '+baru+' pcs, sisa stok sekarang '+(kunci=='bombo'?stokBombo:stokMini)+' pcs');
+  });
+  kotak.appendChild(wrap);
+}
+setInterval(function(){
+  pasangBsLaporan('Bomboloni','bombo');
+  pasangBsLaporan('Donat mini','mini');
+},800);
+})();
+</script>
