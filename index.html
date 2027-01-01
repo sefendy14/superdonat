@@ -1125,3 +1125,28 @@ setInterval(function(){
 },800);
 })();
 </script>
+<script>
+if(!localStorage.getItem('koreksiTutup3112')){
+  var t=ambilTutup();
+  if(!t.some(function(x){return x.tanggal=='31/12/2026'})){
+    t.push({
+      tanggal:'31/12/2026',
+      penjualan:609000,
+      perMetode:{Tunai:523000,QRIS:0,Transfer:86000},
+      terjual:142,
+      bs:38,
+      masuk:150,
+      sisa:102,
+      masukPermen:0,
+      terjualPermen:0,
+      sisaPermen:18,
+      transaksi:0,
+      rincian:[]
+    });
+    localStorage.setItem('tutupDonat',JSON.stringify(t));
+  }
+  localStorage.setItem('stokAwalDonat',JSON.stringify({tanggal:'01/01/2027',jumlah:102}));
+  localStorage.setItem('stokAwalPermen',JSON.stringify({tanggal:'01/01/2027',jumlah:18}));
+  localStorage.setItem('koreksiTutup3112','1');
+}
+</script>
